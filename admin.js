@@ -281,7 +281,7 @@ window.openClusterModal = (id) => {
     document.getElementById('modalContent').innerHTML = `<h3>${id?'Edit':'Add'} Cluster</h3>
     <label>ID (e.g. QT, RC)</label><input type="text" id="fCId" value="${c.id||''}" ${id?'readonly':''}>
     <label>Name</label><input type="text" id="fCName" value="${(c.name||'').replace(/"/g,'&quot;')}">
-    <label>Color (hex)</label><input type="color" id="fCColor" value="${c.color||'#3b82f6'}" style="height:40px;padding:4px">
+    <label>Color (hex)</label><input type="color" id="fCColor" value="${c.color||'#2dd4bf'}" style="height:40px;padding:4px">
     <label>Description</label><textarea id="fCDesc">${c.description||''}</textarea>
     <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveCluster()">${id?'Update':'Create'}</button></div>`;
     openModal();
@@ -413,10 +413,10 @@ function renderHelp() {
     <div class="table-container" style="margin-top:20px;background:var(--bg-card);border:none">
     <div style="padding:20px;max-height:75vh;overflow-y:auto;font-size:14px;line-height:1.6">
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Getting Started</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Getting Started</h3>
     <p><strong>Authentication:</strong> Use the email and password of a user created in your Supabase project. The admin page is protected by Supabase Authentication and Row Level Security (RLS) policies.</p>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Adding Techniques</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Adding Techniques</h3>
     <ol style="padding-left:20px;margin:12px 0">
         <li>Navigate to <strong>Techniques</strong> section from the navigation menu</li>
         <li>Click <strong>+ Add Technique</strong> button</li>
@@ -431,7 +431,7 @@ function renderHelp() {
         <li><strong>Description:</strong> Detailed explanation (HTML supported)</li>
     </ul>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Relationships</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Relationships</h3>
     <p>In the technique form, you can add relationships to other techniques:</p>
     <ul style="padding-left:40px;margin:12px 0;color:var(--text-secondary)">
         <li><span class="badge badge-warning">Alternative</span> — Similar approaches that could replace this one</li>
@@ -441,7 +441,7 @@ function renderHelp() {
     <p><strong>For new techniques:</strong> Select relationships and click <strong>+ Queue</strong>. They will be saved together when you click <strong>Create</strong>.</p>
     <p><strong>For existing techniques:</strong> Click <strong>+ Add</strong> to save immediately.</p>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Reference Data</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Reference Data</h3>
     <p>The admin dashboard also allows you to manage reference tables:</p>
     <ul style="padding-left:40px;margin:12px 0;color:var(--text-secondary)">
         <li><strong>Clusters:</strong> Category groups with colors and descriptions</li>
@@ -450,7 +450,7 @@ function renderHelp() {
         <li><strong>Mechanisms:</strong> Core approaches and methods</li>
     </ul>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Illustrations</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Managing Illustrations</h3>
     <p>Add image paths for technique visualizations:</p>
     <ul style="padding-left:40px;margin:12px 0;color:var(--text-secondary)">
         <li>Store image files in the <code>illustrations/</code> directory</li>
@@ -458,7 +458,7 @@ function renderHelp() {
         <li>Optional caption can describe the illustration</li>
     </ul>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Troubleshooting</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Troubleshooting</h3>
     <p><strong>Can't log in?</strong></p>
     <ul style="padding-left:40px;margin:12px 0;color:var(--text-secondary)">
         <li>Ensure user exists in Supabase Auth (Authentication → Users)</li>
@@ -472,7 +472,7 @@ function renderHelp() {
         <li>Ensure all required fields are filled</li>
     </ul>
     
-    <h3 style="color:var(--accent);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Security Notes</h3>
+    <h3 style="color:var(--accent-t);margin:24px 0 12px;border-bottom:1px solid var(--border);padding-bottom:8px">Security Notes</h3>
     <ul style="padding-left:40px;margin:12px 0;color:var(--text-secondary)">
         <li>Never expose the <code>SERVICE_ROLE_KEY</code> — it bypasses all RLS policies</li>
         <li>The <code>ANON_KEY</code> is safe to expose as RLS policies control access</li>

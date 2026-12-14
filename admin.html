@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>RAG Techniques — Admin</title>
+    <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
+    <link rel="stylesheet" href="site.css">
     <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 <div class="login-container" id="loginScreen">
     <div class="login-box">
-        <h1>🔐 Admin Login</h1>
+        <h1>Admin sign-in</h1>
         <p>Sign in to manage the RAG Techniques database</p>
         <div class="error" id="loginError"></div>
         <label>Email</label>
@@ -22,7 +24,7 @@
 
 <div class="app" id="adminApp">
     <div class="sidebar">
-        <div class="sidebar-brand"><h2>RAG Admin</h2><span id="adminEmail"></span></div>
+        <div class="sidebar-brand"><h2>RAG <em>Admin</em></h2><span id="adminEmail"></span></div>
         <div class="nav-item active" data-section="overview" onclick="switchSection('overview')">Overview</div>
         <div class="nav-item" data-section="techniques" onclick="switchSection('techniques')">Techniques</div>
         <div class="nav-item" data-section="clusters" onclick="switchSection('clusters')">Clusters</div>
@@ -31,9 +33,9 @@
         <div class="nav-item" data-section="mechanisms" onclick="switchSection('mechanisms')">Mechanisms</div>
         <div class="nav-item" data-section="relationships" onclick="switchSection('relationships')">Relationships</div>
         <div class="nav-item" data-section="illustrations" onclick="switchSection('illustrations')">Illustrations</div>
-        <div class="nav-item" data-section="help" onclick="switchSection('help')">📖 Help Guide</div>
+        <div class="nav-item" data-section="help" onclick="switchSection('help')">Help guide</div>
         <div class="nav-spacer"></div>
-        <div class="nav-item" onclick="window.open('techniques.html','_blank')">↗ View Dashboard</div>
+        <div class="nav-item" onclick="window.open('techniques.html','_blank')">View site ↗</div>
         <div class="nav-item logout" onclick="handleLogout()">Sign Out</div>
     </div>
     <div class="main" id="mainContent"></div>
