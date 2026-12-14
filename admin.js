@@ -281,7 +281,7 @@ window.openClusterModal = (id) => {
     document.getElementById('modalContent').innerHTML = `<h3>${id?'Edit':'Add'} Cluster</h3>
     <label>ID (e.g. QT, RC)</label><input type="text" id="fCId" value="${c.id||''}" ${id?'readonly':''}>
     <label>Name</label><input type="text" id="fCName" value="${(c.name||'').replace(/"/g,'&quot;')}">
-    <label>Color (hex)</label><input type="color" id="fCColor" value="${c.color||'#2dd4bf'}" style="height:40px;padding:4px">
+    <label>Color (hex)</label><input type="color" id="fCColor" value="${c.color||'#b8506f'}" style="height:40px;padding:4px">
     <label>Description</label><textarea id="fCDesc">${c.description||''}</textarea>
     <div class="modal-actions"><button class="btn btn-secondary" onclick="closeModal()">Cancel</button><button class="btn btn-primary" onclick="saveCluster()">${id?'Update':'Create'}</button></div>`;
     openModal();

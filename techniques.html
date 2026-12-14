@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index — RAG Techniques</title>
+    <title>RAG Techniques Index — Compare 200+ Retrieval-Augmented Generation Methods</title>
+    <meta name="description" content="Browse and filter every RAG technique by category, pipeline stage, problem and score: performance, latency, cost and integration effort. Each entry has a diagram, references and related techniques.">
+    <link rel="canonical" href="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/techniques.html">
+    <meta name="theme-color" content="#2d2d2d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RAG Techniques">
+    <meta property="og:title" content="RAG Techniques Index — Compare 200+ Retrieval-Augmented Generation Methods">
+    <meta property="og:description" content="Browse and filter every RAG technique by category, pipeline stage, problem and score: performance, latency, cost and integration effort. Each entry has a diagram, references and related techniques.">
+    <meta property="og:url" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/techniques.html">
+    <meta property="og:image" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RAG Techniques Index — Compare 200+ Retrieval-Augmented Generation Methods">
+    <meta name="twitter:description" content="Browse and filter every RAG technique by category, pipeline stage, problem and score: performance, latency, cost and integration effort. Each entry has a diagram, references and related techniques.">
+    <meta name="twitter:image" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/og-image.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "RAG Techniques Index", "url": "https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/techniques.html", "isPartOf": {"@type": "WebSite", "name": "RAG Techniques", "url": "https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/"}, "about": {"@type": "Thing", "name": "Retrieval-augmented generation"}}</script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
     <link rel="stylesheet" href="site.css">
@@ -17,7 +33,7 @@
             --shadow-sm:var(--lift);--shadow-md:var(--lift);--shadow-lg:var(--lift-hi);
             --accent-blue:var(--accent-t);--accent-light:var(--panel-2);
             --tag-problem-bg:var(--panel-2);--tag-problem-text:var(--ink);--tag-stage-bg:var(--panel-2);--tag-stage-text:var(--accent-t);
-            --chip-bg:transparent;--chip-hover-bg:transparent;--overlay-bg:rgba(6,25,24,.55)
+            --chip-bg:transparent;--chip-hover-bg:transparent;--overlay-bg:rgba(20,20,20,.55)
         }
 
         /* Title band */
@@ -158,7 +174,7 @@
         .report-link:hover{color:var(--ink)}
 
         /* Lightbox */
-        .lightbox-backdrop{position:fixed;top:0;left:0;right:600px;bottom:0;background:rgba(6,25,24,.85);z-index:101;opacity:0;visibility:hidden;transition:opacity .25s;display:flex;align-items:center;justify-content:center;padding:40px}
+        .lightbox-backdrop{position:fixed;top:0;left:0;right:600px;bottom:0;background:rgba(20,20,20,.85);z-index:101;opacity:0;visibility:hidden;transition:opacity .25s;display:flex;align-items:center;justify-content:center;padding:40px}
         .lightbox-backdrop.open{opacity:1;visibility:visible}
         .lightbox-content{position:relative;max-width:100%;max-height:100%;display:flex;flex-direction:column;align-items:center}
         .lightbox-img{max-width:100%;max-height:calc(100vh - 120px);border-radius:2px;background:#fff}
@@ -198,6 +214,12 @@
         .help-tab.active{color:var(--ink);border-bottom-color:var(--warm)}
         .help-tab-panel{display:none}
         .help-tab-panel.active{display:block}
+        .fab-help{position:fixed;right:24px;bottom:24px;z-index:250;width:46px;height:46px;display:grid;place-items:center;background:var(--deep);color:var(--accent);border:1px solid var(--deep-line);border-radius:3px;box-shadow:var(--lift-hi)}
+        .fab-help svg{width:22px;height:22px;stroke-width:2}
+        .fab-help:hover{background:var(--deep-2)}
+        .fab-tooltip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);background:var(--deep);color:var(--on-deep);padding:6px 10px;border-radius:3px;font-size:14px;white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .15s;pointer-events:none}
+        .fab-help:hover .fab-tooltip,.fab-help:focus-visible .fab-tooltip{opacity:1;visibility:visible}
+        @media (max-width:640px){.fab-help{right:16px;bottom:16px;width:42px;height:42px}.fab-tooltip{display:none}}
 
         /* Sidebar (contents, guide, suggest) */
         .sidebar-overlay{position:fixed;inset:0;background:var(--overlay-bg);z-index:199;opacity:0;visibility:hidden;transition:opacity .25s}
@@ -264,7 +286,7 @@
         <header class="top">
             <div class="wrap">
                 <a href="index.html" class="brand" aria-label="RAG Techniques home">
-                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="1" fill="#2dd4bf"/><rect x="1" y="9" width="14" height="4" rx="1" fill="currentColor" opacity=".75"/><rect x="1" y="15" width="9" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
+                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="1" fill="#b8506f"/><rect x="1" y="9" width="14" height="4" rx="1" fill="currentColor" opacity=".75"/><rect x="1" y="15" width="9" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
                     RAG Techniques
                 </a>
                 <nav>
@@ -631,6 +653,7 @@
                 
                 // Handle URL params AFTER render so dropdown elements exist
                 const urlParams = new URLSearchParams(window.location.search);
+                if (urlParams.get('q')) { document.getElementById('searchBox').value = urlParams.get('q'); render(); }
                 const catParam = urlParams.get('category');
                 const stageParam = urlParams.get('stage');
                 const problemParam = urlParams.get('problem');
@@ -1126,7 +1149,7 @@
                         <div class="panel-section-title" style="margin-bottom:0"><div class="panel-section-title-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg></div>Description</div>
                         <button id="copyBtn" onclick="copyDescription(this)" style="width:28px;height:28px;padding:5px;border:1px solid var(--border-input);border-radius:6px;background:var(--bg-input);cursor:pointer;transition:all 0.2s;display:flex;align-items:center;justify-content:center" onmouseover="this.style.background='var(--bg-hover)';this.style.borderColor='var(--text-muted)'" onmouseout="if(!this.dataset.copied){this.style.background='var(--bg-input)';this.style.borderColor='var(--border-input)'}">
                             <svg id="copyIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--text-muted)"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                            <svg id="checkIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            <svg id="checkIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8a3a55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><polyline points="20 6 9 17 4 12"></polyline></svg>
                         </button>
                     </div>
                     <div class="panel-desc" id="descContent">${desc}</div>
@@ -1170,7 +1193,7 @@
                                 <span class="panel-score-label">Overall Score</span>
                                 <span class="panel-score-value">${formatOverallScore(d.overall_score)}/100</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(Math.round((Number(d.overall_score) / 100) * 5), 5, '#14b8a6', 'rgba(14,165,233,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(Math.round((Number(d.overall_score) / 100) * 5), 5, '#8a3a55', 'rgba(14,165,233,0.4)')}</div>
                             <div class="panel-score-text">Weighted aggregate score</div>
                         </div>
                         ` : ''}
@@ -1180,7 +1203,7 @@
                                 <span class="panel-score-label">Performance Boost</span>
                                 <span class="panel-score-value">${d.performance_boost}/5</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(d.performance_boost, 5, '#14b8a6', 'rgba(59,130,246,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(d.performance_boost, 5, '#8a3a55', 'rgba(59,130,246,0.4)')}</div>
                             <div class="panel-score-text">${getPanelMetricLabel(d.performance_boost, 'performance')}</div>
                         </div>
                         ` : ''}
@@ -1190,7 +1213,7 @@
                                 <span class="panel-score-label">Integration Simplicity</span>
                                 <span class="panel-score-value">${d.integration_simplicity}/5</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(d.integration_simplicity, 5, '#14b8a6', 'rgba(16,185,129,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(d.integration_simplicity, 5, '#8a3a55', 'rgba(16,185,129,0.4)')}</div>
                             <div class="panel-score-text">${getPanelMetricLabel(d.integration_simplicity, 'complexity')}</div>
                         </div>
                         ` : ''}
@@ -1200,7 +1223,7 @@
                                 <span class="panel-score-label">Latency (5 = Best)</span>
                                 <span class="panel-score-value">${d.latency}/5</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(d.latency, 5, '#14b8a6', 'rgba(245,158,11,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(d.latency, 5, '#8a3a55', 'rgba(245,158,11,0.4)')}</div>
                             <div class="panel-score-text">${getPanelMetricLabel(d.latency, 'latency')}</div>
                         </div>
                         ` : ''}
@@ -1210,7 +1233,7 @@
                                 <span class="panel-score-label">Cost Efficiency (5 = Best)</span>
                                 <span class="panel-score-value">${d.cost}/5</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(d.cost, 5, '#14b8a6', 'rgba(168,85,247,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(d.cost, 5, '#8a3a55', 'rgba(168,85,247,0.4)')}</div>
                             <div class="panel-score-text">${getPanelMetricLabel(d.cost, 'cost')}</div>
                         </div>
                         ` : ''}
@@ -1220,7 +1243,7 @@
                                 <span class="panel-score-label">Popularity</span>
                                 <span class="panel-score-value">${d.popularity}/5</span>
                             </div>
-                            <div class="panel-score-bar">${renderPanelScore(d.popularity, 5, '#14b8a6', 'rgba(236,72,153,0.4)')}</div>
+                            <div class="panel-score-bar">${renderPanelScore(d.popularity, 5, '#8a3a55', 'rgba(236,72,153,0.4)')}</div>
                             <div class="panel-score-text">${getPanelMetricLabel(d.popularity, 'popularity')}</div>
                         </div>
                         ` : ''}
@@ -1289,19 +1312,19 @@
                 d.popularity || 0
             ];
             const colors = isDark ? {
-                background: 'rgba(45, 212, 191, 0.22)',
-                border: '#14b8a6',
-                point: '#14b8a6',
-                grid: 'rgba(169, 196, 191, 0.22)',
-                angleLine: 'rgba(169, 196, 191, 0.3)',
-                tick: '#93aca6'
+                background: 'rgba(215, 123, 152, 0.25)',
+                border: '#8a3a55',
+                point: '#8a3a55',
+                grid: 'rgba(196, 188, 192, 0.22)',
+                angleLine: 'rgba(196, 188, 192, 0.3)',
+                tick: '#a39a9f'
             } : {
-                background: 'rgba(20, 184, 166, 0.18)',
-                border: '#14b8a6',
-                point: '#14b8a6',
-                grid: 'rgba(14, 47, 46, 0.14)',
-                angleLine: 'rgba(14, 47, 46, 0.22)',
-                tick: '#5b726e'
+                background: 'rgba(138, 58, 85, 0.16)',
+                border: '#8a3a55',
+                point: '#8a3a55',
+                grid: 'rgba(45, 45, 45, 0.14)',
+                angleLine: 'rgba(45, 45, 45, 0.22)',
+                tick: '#75666e'
             };
             
             radarChart = new Chart(ctx, {
@@ -1348,7 +1371,7 @@
                                 color: colors.angleLines
                             },
                             pointLabels: {
-                                color: isDark ? '#c9d6d0' : '#2f4f4c',
+                                color: isDark ? '#d2cbce' : '#4a3a43',
                                 font: { size: 12, weight: '500' },
                                 padding: 25,
                                 callback: function(label) {
@@ -1364,10 +1387,10 @@
                     plugins: {
                         legend: { display: false },
                         tooltip: {
-                            backgroundColor: isDark ? '#061918' : '#fbf8f1',
-                            titleColor: isDark ? '#f1eadb' : '#0e2f2e',
-                            bodyColor: isDark ? '#c9d6d0' : '#2f4f4c',
-                            borderColor: isDark ? '#2f4f4c' : '#c9d6d0',
+                            backgroundColor: isDark ? '#1b1b1b' : '#fbfbfa',
+                            titleColor: isDark ? '#f1f2f1' : '#2d2d2d',
+                            bodyColor: isDark ? '#d2cbce' : '#4a3a43',
+                            borderColor: isDark ? '#4a3a43' : '#d2cbce',
                             borderWidth: 1,
                             padding: 10,
                             callbacks: {
@@ -1433,7 +1456,9 @@
         function openIllustrationPanel(techName) {
             const imageFile = TECHNIQUE_IMAGES[techName];
             if (!imageFile) return;
-            document.getElementById('illustrationImage').src = imageFile;
+            const img = document.getElementById('illustrationImage');
+            img.src = imageFile;
+            img.alt = 'Architecture diagram of ' + techName;
             document.getElementById('lightboxBackdrop').classList.add('open');
         }
 

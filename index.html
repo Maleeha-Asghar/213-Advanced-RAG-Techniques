@@ -3,7 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAG Techniques — A Map of Retrieval-Augmented Generation</title>
+    <title>RAG Techniques — A Map of 200+ Retrieval-Augmented Generation Methods</title>
+    <meta name="description" content="An open, searchable map of 200+ retrieval-augmented generation (RAG) techniques, from query rewriting and chunking to reranking, knowledge graphs and agentic RAG, each with a diagram and scores.">
+    <link rel="canonical" href="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/">
+    <meta name="theme-color" content="#2d2d2d">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="RAG Techniques">
+    <meta property="og:title" content="RAG Techniques — A Map of 200+ Retrieval-Augmented Generation Methods">
+    <meta property="og:description" content="An open, searchable map of 200+ retrieval-augmented generation (RAG) techniques, from query rewriting and chunking to reranking, knowledge graphs and agentic RAG, each with a diagram and scores.">
+    <meta property="og:url" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/">
+    <meta property="og:image" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="RAG Techniques — A Map of 200+ Retrieval-Augmented Generation Methods">
+    <meta name="twitter:description" content="An open, searchable map of 200+ retrieval-augmented generation (RAG) techniques, from query rewriting and chunking to reranking, knowledge graphs and agentic RAG, each with a diagram and scores.">
+    <meta name="twitter:image" content="https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/og-image.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "RAG Techniques", "url": "https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/", "description": "An open catalogue of retrieval-augmented generation techniques.", "author": [{"@type": "Person", "name": "Imroze Aslam", "url": "https://www.linkedin.com/in/imrozeaslam/"}, {"@type": "Person", "name": "Maleeha Asghar", "url": "https://www.linkedin.com/in/maleeha-asghar-251202277/"}], "potentialAction": {"@type": "SearchAction", "target": "https://maleeha-asghar.github.io/214-Advanced-RAG-Techniques/techniques.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
     <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch (e) { document.documentElement.dataset.theme = 'light'; }</script>
     <link rel="stylesheet" href="site.css">
     <style>
@@ -20,10 +36,10 @@
         .lede{max-width:430px;color:var(--on-deep-2);font-size:18px}
         .lede b{color:var(--on-deep);font-weight:600}
         .find{position:relative;flex:0 1 460px;min-width:0}
-        .find .box{display:flex;align-items:center;gap:10px;background:var(--on-deep);color:#0e2f2e;border-radius:3px;padding:0 16px;box-shadow:var(--lift-hi)}
+        .find .box{display:flex;align-items:center;gap:10px;background:var(--on-deep);color:#2d2d2d;border-radius:3px;padding:0 16px;box-shadow:var(--lift-hi)}
         .find .box:focus-within{box-shadow:0 0 0 3px var(--accent),var(--lift-hi)}
         .find svg{width:18px;height:18px;color:#5b726e;flex:none}
-        .find input{flex:1;min-width:0;font:400 16px var(--sans);color:#0e2f2e;background:transparent;border:0;padding:16px 0}
+        .find input{flex:1;min-width:0;font:400 16px var(--sans);color:#2d2d2d;background:transparent;border:0;padding:16px 0}
         .find input::placeholder{color:#6f817d}
         .find input:focus{outline:0}
         .results{position:absolute;left:0;right:0;top:100%;margin-top:6px;list-style:none;z-index:30;max-height:340px;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--border);border-radius:3px;box-shadow:var(--lift-hi)}
@@ -36,7 +52,7 @@
         .alt button{color:var(--on-deep);font-weight:500;text-decoration:underline;text-decoration-color:var(--warm);text-underline-offset:5px;text-decoration-thickness:2px}
 
         .pins{display:flex;gap:28px;margin-top:64px;margin-bottom:-120px;position:relative;z-index:5;padding:0 6px}
-        .pin{flex:1 1 0;min-width:0;background:#fff;padding:8px 8px 0;border-radius:2px;box-shadow:var(--lift-hi);transform:rotate(var(--r)) translateY(var(--y));transition:transform .25s ease;color:#0e2f2e}
+        .pin{flex:1 1 0;min-width:0;background:#fff;padding:8px 8px 0;border-radius:2px;box-shadow:var(--lift-hi);transform:rotate(var(--r)) translateY(var(--y));transition:transform .25s ease;color:#2d2d2d}
         .pin img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top}
         .pin figcaption{padding:9px 2px 11px;font-size:14.5px;font-weight:500;line-height:1.3}
         .pin figcaption span{display:block;font-weight:400;font-size:13.5px;color:#5b726e}
@@ -149,7 +165,7 @@
         <header class="top">
             <div class="wrap">
                 <a href="index.html" class="brand" aria-label="RAG Techniques home">
-                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="1" fill="#2dd4bf"/><rect x="1" y="9" width="14" height="4" rx="1" fill="currentColor" opacity=".75"/><rect x="1" y="15" width="9" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
+                    <svg viewBox="0 0 22 22" aria-hidden="true"><rect x="1" y="3" width="20" height="4" rx="1" fill="#b8506f"/><rect x="1" y="9" width="14" height="4" rx="1" fill="currentColor" opacity=".75"/><rect x="1" y="15" width="9" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
                     RAG Techniques
                 </a>
                 <nav>
